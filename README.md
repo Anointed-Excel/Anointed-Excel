@@ -1,65 +1,79 @@
-# Anointed (Excel) Olu-Sunmboye
+# Anointed Olu-Sunmboye
 
-**Senior Full-Stack Engineer** · Lagos, Nigeria
+**Backend-heavy Full-Stack Engineer** · Lagos, Nigeria
 
-I build production systems that carry real users and real money — AI proof-verification and anti-fraud, real-time bidding engines, fintech exchanges, multi-vendor marketplaces. Five years shipping softwa# Anointed Olu-Sunmboye
+I build systems where being wrong costs money: payouts, anti-fraud, real-time bidding,
+currency exchange. Shipping production software since 2021, including platforms taken over
+mid-flight that could not be allowed to go down while I changed them.
 
-**Senior Full-Stack Engineer** · Lagos, Nigeria
-
-I build production systems that carry real users and real money — AI proof-verification and anti-fraud, real-time bidding engines, fintech exchanges, multi-vendor marketplaces. Five years shipping software that has to stay up, including work taken over mid-flight on platforms that could not go down.
-
-Currently founding [Ternary Technologies](https://github.com/Ternary-Technologies), an EdTech startup teaching children aged 6–18 to build with technology rather than only consume it.
-
----
-
-### Decisions I'd defend in any room
-
-**The AI advises. The server decides.** VIREL pays members to promote music, so every payout rests on proof that a real action happened — and anything that pays out gets attacked. I joined the platform after launch, with live members and money already moving. The vision model returns a score, but it never gets the final word: the server holds the hard rules and rejects on them no matter how confidently the model approved. We shipped that split after watching the model read a timestamp correctly, judge it out of range, and approve the submission anyway. Behind it, identity fingerprinting matches every new signup against existing accounts across nine independent signals.
-
-Everything went in behind feature flags and in phases, because the one rule on a live platform is that nobody loses access while you are making it harder to cheat.
-
-**A public certificate verification endpoint, no login required.** TekyPro's LMS issued credentials that nobody outside the platform could check — which made them worth nothing. One open endpoint turned a PDF into a claim an employer could verify in a second. Built on a 54-model relational schema serving 100+ US learners, at an 85% completion rate.
-
-**Routing AI cost by what the decision is worth.** Birdhouse HRM runs two OpenAI models, not one: `gpt-4o-mini` for high-frequency HR chat and job descriptions, `gpt-4o` for resume screening and performance reviews. Cheap where volume lives, expensive where the stakes are. Every AI call fails open — no key, no crash.
-
-**Idempotency keys with a 24-hour TTL on a P2P exchange.** Vybrate moves money between strangers. A network retry that double-spends is not a bug you apologise for, so the retry can't happen twice by construction.
-
-**A three-provider fallback chain for AI vision.** AquaLens identifies a fish from a photo and returns 25 structured fields — species, habitat, edibility, danger. It calls Claude first, then Gemini, then OpenAI, because an app that dies when one provider has a bad afternoon is not a product. 97% accuracy on real-world photos.
-
-**Server-synced countdowns in live auction rooms.** CarHubAuction resolves a bid placed at the final second the same way for every person watching, because the clock lives on the server and not in ten different browsers. Kept alive on a free tier by a 22-line cron job — the smallest and most load-bearing file in the repository.
+Founder and CTO of **Ternary Technologies**, teaching children aged 6 to 18 to build with
+technology rather than only consume it.
 
 ---
 
-### Selected work
+### Decisions I would defend in any room
 
-| Project | Stack | What it is |
+**The AI reports. The server decides.**
+On a rewards platform where real money paid out against proof that a real action happened,
+a vision model scored each submission. It never got the final word. The server held the
+hard rules and rejected on them regardless of how confidently the model had approved.
+That split shipped after watching the model read a value correctly, judge it out of range,
+and approve anyway. Everything went in behind feature flags, in phases, because the one
+rule on a live platform is that nobody loses access while you are making it harder to
+cheat.
+
+**A check-then-insert is not a lock.**
+Two concurrent requests both pass the check before either writes, and the merchant gets
+paid twice. The lock has to live in the one place that can actually serialise writes,
+which is a unique index in the database. I learned this the way most people do, from a
+ledger that did not balance, and I have written it down twice since: once as a reusable
+package, once as a service that proves it with a twenty-way race.
+
+**A certificate nobody can check is just a nicely designed PDF.**
+An LMS issuing credentials got a public verification endpoint that takes no authentication
+at all. Anyone holding a credential ID can verify it in a second, without an account.
+Built on a 61-model relational schema.
+
+**Route AI spend by what the decision is worth.**
+An HR platform runs two models rather than one: the cheap one for high-frequency chat and
+job descriptions, the expensive one for resume screening and performance reviews, where a
+wrong answer costs a person a job. Every AI route fails open. No key, no crash, the
+product keeps working and only the AI stops.
+
+**Assume a provider will have a bad afternoon.**
+Fish identification from a photo runs a three-provider fallback chain, because an app that
+dies when one vendor goes down is not a product.
+
+**Put the clock on the server.**
+In live auction rooms, a bid placed at the final second has to resolve identically for
+every person watching, which it cannot do if the countdown lives in ten different
+browsers. Kept alive on a free tier by a 22-line cron job, the smallest and most
+load-bearing file in the repository.
+
+---
+
 ### Selected work
 
 | Project | Stack | What it is |
 |---|---|---|
-| **VIREL** *(private — client platform)* | Express · TypeScript · MongoDB · Redis · Socket.IO · OpenAI · React Native · AWS S3 | Music-promotion platform paying real members — AI proof verification, anti-fraud, payouts. API, mobile app, admin and site |
-| [CarHubAuction](https://github.com/Anointed-Excel/carhub-auction) | React · Node · MongoDB · Socket.IO · Paystack | Real-time automotive bidding with live WebSocket rooms, triple OAuth, server-synced countdowns |
-| [Birdhouse HRM](https://github.com/Anointed-Excel/birdhouse-hrm) | Express · TypeScript · PostgreSQL · Prisma · OpenAI | AI-powered HR platform — resume  real members — AI proof verification, anti-fraud, payouts. API, mobile app, admin and site |
-| [CarHubAuction](https://github.com/Anointed-Excel/carhub-auction) | React · Node · MongoDB · Socket.IO · Paystack | Real-time automotive bidding with live WebSocket rooms, triple OAuth, server-synced countdowns |
-| [Birdhouse HRM](https://github.com/Anointed-Excel/birdhouse-hrm) | Express · TypeScript · PostgreSQL · Prisma · OpenAI | AI-powered HR platform — resume screening, ATS, performance reviews |
-| [TekyPro LMS](https://github.com/Anointed-Excel/tekypro-lms) | Node · TypeScript · MySQL · Redis · Swagger | Learning platform backend, 54-model schema, public credential verification |
-| [AquaLens](https://github.com/Anointed-Excel/aqualens) | React Native · Flask · PostgreSQL · OpenAI Vision | AI fish identification — three-provider fallback chain, 97% accuracy |
-| [Vybrate](https://github.com/Anointed-Excel/vybrate) | React · Flutter · TypeScript · TailwindCSS | P2P currency exchange with escrow and KYC |
+| [idempotency-kit](https://github.com/Anointed-Excel/idempotency-kit) | TypeScript · Redis · Postgres | Idempotency keys for Node HTTP APIs. Stops a retried request charging twice. Zero runtime dependencies |
+| [AquaLens](https://github.com/Anointed-Excel/Aqua-Lens) | React Native · Flask · PostgreSQL · Vision AI | Fish identification from a photo. Three-provider fallback, 25 structured fields |
+| [Birdhouse HRM](https://github.com/Anointed-Excel/Birdhouse-HRM-SaaS-Case-Study) | Express · TypeScript · PostgreSQL · OpenAI | AI HR platform. Resume screening, ATS, performance reviews |
+| Ternary Platform *(private)* | Node · TypeScript · MongoDB · React · Docker | EdTech for children. Student app, parent and school dashboard, staff portal, API |
+| Rewards platform *(private, client)* | Express · TypeScript · MongoDB · Redis · Socket.IO · React Native | Payouts against AI-verified proof, with anti-fraud |
+| CarHub Auction *(private, client)* | React · Node · MongoDB · Socket.IO · Paystack | Real-time bidding, live WebSocket rooms, server-synced countdowns |
 
 ---
 
 ### Stack
 
-TypeScript · React · React Native · Node.js · Express · Python (Flask) · PostgreSQL · MongoDB · Redis · Socket.IO · Prisma · Docker · Flutter · OpenAI
+TypeScript · Node.js · Express · NestJS · React · React Native · PostgreSQL · MongoDB ·
+Redis · Socket.IO · Prisma · Docker · Flutter · Python
 
 ---
 
-Led a four-engineer team while keeping the IC seat. Delivered CarHubAuction's frontend in four weeks against a two-month deadline.
+Led a four-engineer team while keeping the IC seat. Delivered a real-time auction frontend
+in four weeks against a two-month deadline.
 
-**Open to senior engineering roles** — remote, Lagos, or relocation. [Email](mailto:anointedexcel59@gmail.com) · [LinkedIn](https://linkedin.com/in/anointed-olu-sunmboye)re that has to stay up, including work taken over mid-flight on platforms that could not go down.
-
-Currently founding [Ternary Technologies](https://github.com/Ternary-Technologies), an EdTech startup teaching children aged 6–18 to build with technology rather than only consume it.
-
-is · Socket.IO · Prisma · Docker · Flutter · OpenAI
-
-
+**Open to senior backend and full-stack roles.** Remote, Lagos, or relocation.
+[Email](mailto:anointedexcel59@gmail.com) · [LinkedIn](https://linkedin.com/in/anointed-olu-sunmboye)
