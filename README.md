@@ -56,6 +56,7 @@ load-bearing file in the repository.
 
 | Project | Stack | What it is |
 |---|---|---|
+| [nestjs-payouts](https://github.com/Anointed-Excel/nestjs-payouts) | NestJS · Mongoose · MongoDB | Payouts that cannot pay twice. A twenty-way race, run with and without the unique index, shows 14 rows against 1 |
 | [idempotency-kit](https://github.com/Anointed-Excel/idempotency-kit) | TypeScript · Redis · Postgres | Idempotency keys for Node HTTP APIs. Stops a retried request charging twice. Zero runtime dependencies |
 | [AquaLens](https://github.com/Anointed-Excel/Aqua-Lens) | React Native · Flask · PostgreSQL · Vision AI | Fish identification from a photo. Three-provider fallback, 25 structured fields |
 | [Birdhouse HRM](https://github.com/Anointed-Excel/Birdhouse-HRM-SaaS-Case-Study) | Express · TypeScript · PostgreSQL · OpenAI | AI HR platform. Resume screening, ATS, performance reviews |
